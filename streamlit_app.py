@@ -1,4 +1,4 @@
-# app.py
+# streamlit_app.py
 
 import streamlit as st
 import time
@@ -114,7 +114,6 @@ st.markdown("""
 
 .stButton > button:hover {
     background-color: #ff9aa2;
-    color: white;
     transform: scale(1.03);
 }
 
@@ -170,16 +169,6 @@ st.markdown("""
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 
-/* 마지막 메시지 */
-.final-message {
-    margin-top:35px;
-    font-size:24px;
-    font-weight:700;
-    color:#c97b84;
-    line-height:1.8;
-    text-align:center;
-}
-
 /* 선물 섹션 */
 .gift-section {
     background: white;
@@ -190,7 +179,17 @@ st.markdown("""
     box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
 
-/* 이미지 고급화 */
+/* 마지막 메시지 */
+.final-message {
+    margin-top:35px;
+    font-size:24px;
+    font-weight:700;
+    color:#c97b84;
+    line-height:1.8;
+    text-align:center;
+}
+
+/* 이미지 */
 img {
     border-radius: 25px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
@@ -211,13 +210,11 @@ def typewriter(text, speed=0.01):
 
         typed += char
 
-        html = f"""
-<div class="bubble">
-{typed}
-</div>
-"""
-
-        placeholder.markdown(html, unsafe_allow_html=True)
+        placeholder.markdown(f"""
+        <div class="bubble">
+        {typed}
+        </div>
+        """, unsafe_allow_html=True)
 
         time.sleep(speed)
 
@@ -241,18 +238,9 @@ questions = [
 last_question = "Q. 지금 가장 보고 싶은 아이는?"
 
 question_emojis = [
-    "👶",
-    "🤗",
-    "💖",
-    "🎒",
-    "😆",
-    "✈️",
-    "💕",
-    "😮",
-    "💪",
-    "📞",
-    "🥺",
-    "❤️"
+    "👶", "🤗", "💖", "🎒", "😆",
+    "✈️", "💕", "😮", "💪", "📞",
+    "🥺", "❤️"
 ]
 
 small_messages = [
@@ -283,17 +271,17 @@ if st.session_state.page == "intro":
     st.markdown("<br><br>", unsafe_allow_html=True)
 
     st.markdown("""
-<div class="bubble">
-놀라셨죠? <br>
-이번 어버이날엔 소정이가 작은 이벤트를 준비해보았어요!
-</div>
-""", unsafe_allow_html=True)
+    <div class="bubble">
+    놀라셨죠? <br>
+    이번 어버이날엔 소정이가 작은 이벤트를 준비해보았어요!
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("""
-<div class="gift">
-🎁
-</div>
-""", unsafe_allow_html=True)
+    <div class="gift">
+    🎁
+    </div>
+    """, unsafe_allow_html=True)
 
     if st.button("선물 상자 열기"):
         st.session_state.page = "guide"
@@ -316,11 +304,11 @@ elif st.session_state.page == "guide":
     else:
 
         st.markdown("""
-<div class="bubble">
-아! 선물을 받기 전에 몇 가지 질문에 답해주셔야 해요!<br>
-신중하게 답해주셔야 합니다~?
-</div>
-""", unsafe_allow_html=True)
+        <div class="bubble">
+        아! 선물을 받기 전에 몇 가지 질문에 답해주셔야 해요!<br>
+        신중하게 답해주셔야 합니다~?
+        </div>
+        """, unsafe_allow_html=True)
 
     if st.button("START 💌"):
         st.session_state.page = "questions"
@@ -339,41 +327,39 @@ elif st.session_state.page == "questions":
     st.progress(progress)
 
     st.markdown(f"""
-<div class="progress-text">
-{min(idx + 1, total_questions)} / {total_questions}
-</div>
-""", unsafe_allow_html=True)
+    <div class="progress-text">
+    {min(idx + 1, total_questions)} / {total_questions}
+    </div>
+    """, unsafe_allow_html=True)
 
     # 일반 질문
     if idx < len(questions):
 
         st.markdown("""
-<div class="mini-tag">
-💌 소정이가 묻습니다!
-</div>
-""", unsafe_allow_html=True)
+        <div class="mini-tag">
+        💌 소정이가 묻습니다!
+        </div>
+        """, unsafe_allow_html=True)
 
         st.markdown(f"""
-<div class="small-message">
-{small_messages[idx % len(small_messages)]}
-</div>
-""", unsafe_allow_html=True)
+        <div class="small-message">
+        {small_messages[idx % len(small_messages)]}
+        </div>
+        """, unsafe_allow_html=True)
 
-        question_html = f"""
-<div class="question-box">
+        st.markdown(f"""
+        <div class="question-box">
 
-<h1 style="text-align:center;">
-{question_emojis[idx]}
-</h1>
+        <h1 style="text-align:center;">
+        {question_emojis[idx]}
+        </h1>
 
-<h2 style="text-align:center; line-height:1.6;">
-{questions[idx]}
-</h2>
+        <h2 style="text-align:center; line-height:1.6;">
+        {questions[idx]}
+        </h2>
 
-</div>
-"""
-
-        st.markdown(question_html, unsafe_allow_html=True)
+        </div>
+        """, unsafe_allow_html=True)
 
         col1, col2 = st.columns(2)
 
@@ -396,21 +382,19 @@ elif st.session_state.page == "questions":
     # 마지막 질문
     elif idx == len(questions):
 
-        last_html = f"""
-<div class="question-box">
+        st.markdown(f"""
+        <div class="question-box">
 
-<h1 style="text-align:center;">
-{question_emojis[-1]}
-</h1>
+        <h1 style="text-align:center;">
+        ❤️
+        </h1>
 
-<h2 style="text-align:center; line-height:1.6;">
-{last_question}
-</h2>
+        <h2 style="text-align:center; line-height:1.6;">
+        {last_question}
+        </h2>
 
-</div>
-"""
-
-        st.markdown(last_html, unsafe_allow_html=True)
+        </div>
+        """, unsafe_allow_html=True)
 
         col1, col2, col3 = st.columns(3)
 
@@ -453,11 +437,11 @@ elif st.session_state.page == "questions":
         else:
 
             st.markdown("""
-<div class="bubble">
-잠시만요... 정말 신중하게 대답하셨나요?<br><br>
-그렇다면 마지막으로 드릴 말씀이 있습니다 💌
-</div>
-""", unsafe_allow_html=True)
+            <div class="bubble">
+            잠시만요... 정말 신중하게 대답하셨나요?<br><br>
+            그렇다면 마지막으로 드릴 말씀이 있습니다 💌
+            </div>
+            """, unsafe_allow_html=True)
 
         # 편지 버튼
         if not st.session_state.show_letter:
@@ -466,7 +450,6 @@ elif st.session_state.page == "questions":
                 st.session_state.show_letter = True
                 st.rerun()
 
-        # 편지 출력
         else:
 
             jieun_count = st.session_state.answers.count("지은")
@@ -475,161 +458,116 @@ elif st.session_state.page == "questions":
             letter = """
 부모님께
 
-벌써 2026년 5월 8일, 어버이날이 왔네요!
+벌써 어버이날이 왔네요 :)
 
-올해는 직접 축하해드릴 수 있을 줄 알았는데,
-또 이렇게 먼 곳에서나마 작은 인사를 드리게 되었네요 :)
+항상 감사하고 사랑합니다 💖
 
-그래도 올해는 조금 특별하게 해보고 싶어서,
-제가 할 수 있는 가장 창의적인 방법으로 준비해보았습니다!!
-
-앞에 질문들은 재밌게 잘 풀어보셨나요~?
-'지금 가장 보고 싶은 아이'로는
-당연히 소정이 뽑으셨겠죠~?? 😆
-
-앞으로는 저희가 더 잘할게요!! 💖
-
-항상 감사하고,
-늘 사랑합니다 ♡♥♡♥
+앞으로는 저희가 더 잘할게요!!
 """
 
-            if not st.session_state.letter_typed:
-
-                placeholder = st.empty()
-                typed = ""
-
-                for char in letter:
-
-                    typed += char
-
-                    letter_html = f"""
-<div class="letter-paper">
-
-<div class="letter-title">
-💌 부모님께
-</div>
-
-{typed}
-
-</div>
-"""
-
-                    placeholder.markdown(
-                        letter_html,
-                        unsafe_allow_html=True
-                    )
-
-                    time.sleep(0.01)
-
-                st.session_state.letter_typed = True
-                st.snow()
-
-            else:
-
-                final_letter = f"""
-<div class="letter-paper">
-
-<div class="letter-title">
-💌 부모님께
-</div>
-
-{letter}
-
-</div>
-"""
-
-                st.markdown(final_letter, unsafe_allow_html=True)
-
-            # 결과
             st.markdown(f"""
-<div class="result-box">
+            <div class="letter-paper">
 
-<h2>📊 오늘의 결과</h2>
+            <div class="letter-title">
+            💌 부모님께
+            </div>
 
-<h1 style="margin-top:25px;">
-💖 소정 {sojung_count} : {jieun_count} 지은 💖
-</h1>
+            {letter}
 
-<p style="margin-top:20px; color:#666; font-size:18px;">
-부모님의 선택 하나하나가 너무 재밌었어요 😆
-</p>
+            </div>
+            """, unsafe_allow_html=True)
 
-</div>
-""", unsafe_allow_html=True)
+            # 결과 박스
+            st.markdown(f"""
+            <div class="result-box">
 
-            
-            # 마지막 선물 버튼
+            <h2>📊 오늘의 결과</h2>
+
+            <h1 style="margin-top:25px;">
+            💖 소정 {sojung_count} : {jieun_count} 지은 💖
+            </h1>
+
+            <p style="margin-top:20px; color:#666; font-size:18px;">
+            부모님의 선택 하나하나가 너무 재밌었어요 😆
+            </p>
+
+            </div>
+            """, unsafe_allow_html=True)
+
+            # 가족사진
+            st.image(
+                "./family.jpg",
+                caption="💖 우리가족 사랑해요 💖",
+                use_container_width=True
+            )
+
+            # 선물 버튼
             if st.button("🎁 마지막 선물 열기 🎁"):
                 st.session_state.show_gift = True
                 st.rerun()
 
-            # -----------------------------------
             # 선물 공개
-            # -----------------------------------
             if st.session_state.show_gift:
 
                 st.snow()
 
                 st.markdown("""
-<div class="gift-section">
+                <div class="gift-section">
 
-<h1 style="
-    font-size:48px;
-    margin-bottom:10px;
-">
-🎉 짜잔~!! 🎉
-</h1>
+                <h1 style="font-size:48px;">
+                🎉 짜잔~!! 🎉
+                </h1>
 
-<p style="
-    font-size:24px;
-    color:#666;
-    line-height:1.8;
-">
-올해 어버이날 선물입니다 💖
-</p>
+                <p style="
+                    font-size:24px;
+                    color:#666;
+                    line-height:1.8;
+                ">
+                올해 어버이날 선물입니다 💖
+                </p>
 
-</div>
-""", unsafe_allow_html=True)
+                </div>
+                """, unsafe_allow_html=True)
 
-                # 실제 선물 이미지
+                # 실제 이미지
                 st.image(
-                    "image.jpg",
+                    "./gift_set.jpg",
                     use_container_width=True
                 )
 
-                # 설명 카드
+                # 설명
                 st.markdown("""
-<div class="result-box">
+                <div class="result-box">
 
-<h2 style="
-    font-size:32px;
-    margin-bottom:20px;
-">
-💵🍎 현금 사과박스 & 공진단 세트 🌿
-</h2>
+                <h2 style="
+                    font-size:32px;
+                    margin-bottom:20px;
+                ">
+                💵🍎 현금 사과박스 & 공진단 세트 🌿
+                </h2>
 
-<p style="
-    font-size:20px;
-    color:#666;
-    line-height:2;
-">
-부모님 감사한 마음 가득 담아서 준비했습니다 💖<br><br>
+                <p style="
+                    font-size:20px;
+                    color:#666;
+                    line-height:2;
+                ">
+                부모님 감사한 마음 가득 담아서 준비했습니다 💖<br><br>
 
-건강도 꼭 챙기시고,<br>
-맛있는 것도 많이 드시고,<br>
-늘 행복하셨으면 좋겠어요 :)
-</p>
+                건강도 꼭 챙기시고,<br>
+                맛있는 것도 많이 드시고,<br>
+                늘 행복하셨으면 좋겠어요 :)
+                </p>
 
-</div>
-""", unsafe_allow_html=True)
+                </div>
+                """, unsafe_allow_html=True)
 
-                # 마지막 멘트
+                # 마지막 메시지
                 st.markdown("""
-<div class="final-message">
+                <div class="final-message">
 
-올해는 2D로만 준비를 했는데...<br><br>
+                올해는 2D로만 준비를 했는데...<br><br>
 
-내년에는 꼭 4D로다가 준비해드릴게요!! 💖
+                내년에는 꼭 4D로다가 준비해드릴게요!! 💖
 
-</div>
-""", unsafe_allow_html=True)
+                </div>
+                """, unsafe_allow_html=True)
